@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keza Connect – Bridging Companies & Employers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">K</div>
+      <span class="logo-text">Keza<span class="logo-accent">Connect</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#login" class="btn btn-outline">Login</a>
+      <a href="#signup" class="btn btn-primary">Get Started</a>
+      <button class="btn btn-outline logout-btn hidden" id="logoutBtn">Logout</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== HERO / BANNER ========== -->
+<section class="hero" id="home">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge"> Rwanda's #1 Business Network</div>
+      <h1 class="hero-title">
+        Connect.<br/>
+        <span class="hero-title-accent">Grow.</span><br/>
+        Succeed.
+      </h1>
+      <p class="hero-sub">
+        Keza Connect bridges ambitious companies with top-tier employers, 
+        unlocking opportunities across real estate, finance, logistics, 
+        communication and marketplace sectors.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><strong>2,400+</strong><span>Companies</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>18,000+</strong><span>Employers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>95%</strong><span>Match Rate</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#signup" class="btn btn-primary btn-lg">Join Free Today</a>
+        <a href="#about" class="btn btn-ghost btn-lg">Learn More ↓</a>
+      </div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="hero-right">
+      <div class="login-card" id="login">
+        <div class="login-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="signup">Sign Up</button>
+        </div>
+
+        <!-- Login Tab -->
+        <div class="tab-content active" id="tab-login">
+          <h3>Welcome Back</h3>
+          <p class="form-sub">Sign in to your Keza Connect account</p>
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" required/>
+              <span class="form-error" id="loginEmailErr"></span>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-pw">
+                <input type="password" id="loginPw" placeholder="••••••••" required/>
+                <button type="button" class="toggle-pw" data-target="loginPw">👁</button>
+              </div>
+              <span class="form-error" id="loginPwErr"></span>
+            </div>
+            <div class="form-row">
+              <label class="checkbox-label">
+                <input type="checkbox"/> Remember me
+              </label>
+              <a href="#" class="forgot">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          </form>
+          <div class="divider"><span>or continue with</span></div>
+          <div class="social-btns">
+            <a class="social-btn social-google" href="https://accounts.google.com/signin/v2/identifier" target="_blank" rel="noopener noreferrer" aria-label="Continue with Google">
+              <span class="social-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+              </span>
+              Continue with Google
+            </a>
+            <a class="social-btn social-linkedin" href="https://www.linkedin.com/login?fromSignIn=true" target="_blank" rel="noopener noreferrer" aria-label="Continue with LinkedIn">
+              <span class="social-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </span>
+              Continue with LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Sign Up Tab -->
+        <div id="signup"></div>
+        <div class="tab-content" id="tab-signup">
+          <h3>Create Account</h3>
+          <p class="form-sub">Join thousands on Keza Connect</p>
+          <form id="signupForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="suFirst" placeholder="Jean" required/>
+                <span class="form-error" id="suFirstErr"></span>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="suLast" placeholder="Dupont" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="suEmail" placeholder="you@example.com" required/>
+              <span class="form-error" id="suEmailErr"></span>
+            </div>
+            <div class="form-group">
+              <label>I am a</label>
+              <select id="suRole">
+                <option value="">Select role…</option>
+                <option value="company">Company / Business</option>
+                <option value="employer">Employer / Professional</option>
+              </select>
+              <span class="form-error" id="suRoleErr"></span>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-pw">
+                <input type="password" id="suPw" placeholder="Min 8 characters" required/>
+                <button type="button" class="toggle-pw" data-target="suPw">👁</button>
+              </div>
+              <div class="pw-strength" id="pwStrength"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create My Account</button>
+          </form>
+        </div>
+
+        <div id="formSuccess" class="form-success hidden">
+          <div class="success-icon">✓</div>
+          <h4>You're in!</h4>
+          <p>Welcome to Keza Connect. Check your email to verify your account.</p>
+          <button class="btn btn-outline" id="logoutFromSuccess">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTORS / SERVICES ========== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What We Connect</span>
+      <h2>Six Pillars of Opportunity</h2>
+      <p>From real estate to logistics, Keza Connect operates across the sectors that power Rwanda's economy.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" style="--img: url('house estate.jpeg')">
+        <div class="service-img"></div>
+        <div class="service-body">
+          <div class="service-icon"></div>
+          <h3>Real Estate</h3>
+          <p>Connect property developers, agencies, and real estate professionals with the right opportunities.</p>
+          <a href="#" class="service-link">Explore →</a>
+        </div>
+      </div>
+      <div class="service-card" style="--img: url('business tool.png')">
+        <div class="service-img"></div>
+        <div class="service-body">
+          <div class="service-icon"></div>
+          <h3>Business Tools</h3>
+          <p>Equip companies with smart solutions and connect them to employers who drive digital transformation.</p>
+          <a href="#" class="service-link">Explore →</a>
+        </div>
+      </div>
+      <div class="service-card" style="--img: url('communication.jpeg')">
+        <div class="service-img"></div>
+        <div class="service-body">
+          <div class="service-icon"></div>
+          <h3>Communication</h3>
+          <p>Bridge organisations and talent in media, PR, telecoms and corporate communications.</p>
+          <a href="#" class="service-link">Explore →</a>
+        </div>
+      </div>
+      <div class="service-card" style="--img: url('market place.png')">
+        <div class="service-img"></div>
+        <div class="service-body">
+          <div class="service-icon"></div>
+          <h3>Marketplace</h3>
+          <p>Link retail businesses, vendors and market professionals to grow their reach and workforce.</p>
+          <a href="#" class="service-link">Explore →</a>
+        </div>
+      </div>
+      <div class="service-card" style="--img: url('transport and delivery.png')">
+        <div class="service-img"></div>
+        <div class="service-body">
+          <div class="service-icon"></div>
+          <h3>Transport & Delivery</h3>
+          <p>Match logistics companies with skilled drivers, fleet managers and supply chain experts.</p>
+          <a href="#" class="service-link">Explore →</a>
+        </div>
+      </div>
+      <div class="service-card" style="--img: url('money.png')">
+        <div class="service-img"></div>
+        <div class="service-body">
+          <div class="service-icon"></div>
+          <h3>Finance & Investment</h3>
+          <p>Connect financial firms, investors and fintech companies with the talent powering growth.</p>
+          <a href="#" class="service-link">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Simple Process</span>
+      <h2>How Keza Connect Works</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Create Your Profile</h4>
+        <p>Register as a company or employer and showcase what makes you stand out.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Smart Matching</h4>
+        <p>Our algorithm connects you with the most relevant companies or professionals.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Connect & Collaborate</h4>
+        <p>Message, interview and onboard — all within the Keza Connect platform.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Grow Together</h4>
+        <p>Track outcomes, build long-term partnerships and unlock new opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual">
+      <img src="conection.png" alt="Keza Connect Network" class="about-img-main"/>
+      <div class="about-badge-float">
+        <strong>Est. 2021</strong>
+        <span>Kigali, Rwanda</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">About Keza Connect</span>
+      <h2>Rwanda's Premier Business Connection Platform</h2>
+      <p>
+       Keza Connect was created with one goal: to connect people to opportunities. We help companies find the
+        right talent and empower job seekers to discover careers they love. By bringing both sides together, we
+        create connections that matter.
+      </p>
+      <p>
+        We operate across six key economic sectors — real estate, business tools, communication, 
+        marketplace, transport & delivery, and finance — ensuring that wherever opportunity exists, 
+        Keza Connect is the bridge.
+      </p>
+      <div class="about-values">
+        <div class="value-pill"> Trust-First</div>
+        <div class="value-pill"> Pan-African</div>
+        <div class="value-pill"> Fast Matching</div>
+        <div class="value-pill"> Verified Profiles</div>
+      </div>
+      <a href="#signup" class="btn btn-primary btn-lg">Join Keza Connect</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Success Stories</span>
+      <h2>Trusted by Leaders Across Rwanda</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"Keza Connect helped us hire 12 qualified logistics managers in under three weeks. Incredible platform."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div>
+            <strong>Uwanziga jennifer</strong>
+            <span>CEO, RwandaLogix Ltd</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"As a finance professional, I found my dream role at a top Kigali investment firm within days of signing up."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JK</div>
+          <div>
+            <strong>Jean Kayitare</strong>
+            <span>Financial Analyst</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"The sector-specific search is a game-changer. Our property company finally found the real estate talent we needed."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">GN</div>
+          <div>
+            <strong>Atete dieumi donella</strong>
+            <span>Director, Kigali Realty Group</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="cta-banner" id="contact">
+  <div class="cta-inner">
+    <h2>Ready to Connect?</h2>
+    <p>Join over 20,000 companies and employers already growing with Keza Connect.</p>
+    <a href="#signup" class="btn btn-white btn-lg">Get Started — It's Free</a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo logo-light">
+        <div class="logo-icon">K</div>
+        <span class="logo-text">Keza<span class="logo-accent">Connect</span></span>
+      </a>
+      <p>Bridging companies and employers across Rwanda and beyond. Building Africa's professional future — one connection at a time.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">For Companies</a></li>
+        <li><a href="#">For Employers</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Success Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sectors</h4>
+      <ul>
+        <li><a href="#">Real Estate</a></li>
+        <li><a href="#">Business Tools</a></li>
+        <li><a href="#">Marketplace</a></li>
+        <li><a href="#">Finance</a></li>
+        <li><a href="#">Transport</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li> KG 7 Ave, Kigali, Rwanda</li>
+        <li> hello@kezaconnect.rw</li>
+        <li> +250 783 136 250</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Keza Connect. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
